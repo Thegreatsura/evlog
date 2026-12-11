@@ -1,5 +1,19 @@
 # @evlog/cli
 
+## 0.14.0
+
+### Minor Changes
+
+- [#1312](https://github.com/evloghq/evlog/pull/1312) [`d71a5f9`](https://github.com/evloghq/evlog/commit/d71a5f9302002687df199bba75944e80fb958c71) Thanks [@HugoRCD](https://github.com/HugoRCD)! - Adds the `evlog/polylane` drain adapter (`createPolylaneDrain`, `sendToPolylane`, `sendBatchToPolylane`, `toPolylaneEvent`, `resolvePolylaneUrl`) to send wide events to Polylane Telemetry (`https://events.polylane.com/v1/<dataset>`). Set `POLYLANE_TELEMETRY_TOKEN` (and optionally `POLYLANE_DATASET`, `POLYLANE_SERVICE`, or `POLYLANE_ENDPOINT`) to start draining.
+
+  The adapter converts `duration` to numeric milliseconds, mirrors `status` to `statusCode`, and synthesizes a headline `message` when none is set while keeping `requestId`, `traceId`, `spanId`, structured errors, and all wide-event attributes intact.
+
+  `evlog init` also adds `polylane` as a production destination (`--prod-drain polylane`).
+
+### Patch Changes
+
+- [#1314](https://github.com/evloghq/evlog/pull/1314) [`e827837`](https://github.com/evloghq/evlog/commit/e8278378826ba2c3971afc2a3aacda9e2f4e6daa) Thanks [@HugoRCD](https://github.com/HugoRCD)! - Stop warning about a missing `POLYLANE_DATASET` during `evlog init --prod-drain polylane` when `POLYLANE_TELEMETRY_TOKEN` is already set. `createPolylaneDrain()` defaults the dataset to `evlog`, so setting `POLYLANE_TELEMETRY_TOKEN` (or `POLYLANE_API_KEY`) is sufficient.
+
 ## 0.13.1
 
 ### Patch Changes
